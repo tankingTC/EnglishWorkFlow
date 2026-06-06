@@ -167,6 +167,14 @@ function initInteractions() {
             showNodeDetail(node.dataset.node);
         });
     });
+    
+    // 折叠面板点击
+    document.querySelectorAll('.collapse-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const collapse = header.closest('.collapse');
+            collapse.classList.toggle('open');
+        });
+    });
 }
 
 // 显示节点详情
