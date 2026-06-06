@@ -1,0 +1,756 @@
+/* PEMA工作流教学 - 样式文件 */
+
+/* ==================== 基础样式 ==================== */
+:root {
+    /* 深色主题 */
+    --bg-void: #0B0C10;
+    --bg-card: #1A1B2E;
+    --bg-elevated: #252640;
+    --bg-input: #0D0E14;
+    
+    /* 文本层 */
+    --text-primary: #E0E0F0;
+    --text-secondary: #B0B0C0;
+    --text-muted: #808090;
+    
+    /* 边框层 */
+    --border-primary: #252640;
+    --border-hover: #6C63FF;
+    
+    /* 强调色 */
+    --accent-primary: #6C63FF;
+    --accent-secondary: #FF6584;
+    --accent-success: #00F5D4;
+    --accent-warning: #FFD700;
+    
+    /* 渐变 */
+    --gradient-main: linear-gradient(135deg, #6C63FF 0%, #FF6584 50%, #00F5D4 100%);
+    --gradient-glow: radial-gradient(circle, rgba(108,99,255,0.3) 0%, transparent 70%);
+    
+    /* 字体 */
+    --font-cn: "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    
+    /* 间距 */
+    --sp-xs: 4px;
+    --sp-sm: 8px;
+    --sp-md: 12px;
+    --sp-lg: 16px;
+    --sp-xl: 24px;
+    --sp-2xl: 32px;
+    
+    /* 圆角 */
+    --r-sm: 4px;
+    --r-md: 8px;
+    --r-lg: 12px;
+    --r-full: 9999px;
+    
+    /* 动效 */
+    --dur-fast: 100ms;
+    --dur-normal: 200ms;
+    --dur-slow: 400ms;
+    --dur-xslow: 800ms;
+    --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-cn);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==================== 头部导航 ==================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: rgba(11, 12, 16, 0.95);
+    border-bottom: 1px solid var(--border-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    cursor: pointer;
+    transition: all var(--dur-normal) var(--ease-std);
+}
+
+.nav-dot:hover {
+    background: var(--accent-primary);
+    transform: scale(1.2);
+}
+
+.nav-dot.active {
+    background: var(--accent-primary);
+    box-shadow: 0 0 10px rgba(108, 99, 255, 0.5);
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    padding: 6px 16px;
+    border-radius: var(--r-md);
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-cn);
+    transition: all var(--dur-normal) var(--ease-std);
+}
+
+.btn-primary {
+    background: var(--gradient-main);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border-primary);
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+}
+
+/* ==================== 主内容区 ==================== */
+.main {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.slides-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s var(--ease-std);
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px 60px;
+    overflow-y: auto;
+}
+
+.slide-content {
+    max-width: 900px;
+    width: 100%;
+}
+
+/* ==================== 底部控制栏 ==================== */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: rgba(11, 12, 16, 0.95);
+    border-top: 1px solid var(--border-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-elevated);
+    border-radius: 2px;
+    margin: 0 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-main);
+    border-radius: 2px;
+    transition: width 0.3s var(--ease-std);
+}
+
+.btn-nav {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--dur-normal) var(--ease-std);
+}
+
+.btn-nav:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+}
+
+.btn-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ==================== 模块标题样式 ==================== */
+.module-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.module-subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+}
+
+/* ==================== 卡片样式 ==================== */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: all var(--dur-normal) var(--ease-std);
+}
+
+.card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-md);
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.card-body {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ==================== 网格布局 ==================== */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* ==================== 工作流节点 ==================== */
+.workflow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.workflow-node {
+    width: 80px;
+    height: 60px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-primary);
+    border-radius: var(--r-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all var(--dur-slow) var(--ease-std);
+    cursor: pointer;
+}
+
+.workflow-node:hover {
+    border-color: var(--accent-primary);
+    transform: scale(1.05);
+}
+
+.workflow-node.active {
+    border-color: var(--accent-primary);
+    background: rgba(108, 99, 255, 0.1);
+    box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+}
+
+.workflow-node.done {
+    border-color: var(--accent-success);
+    background: rgba(0, 245, 212, 0.1);
+}
+
+.workflow-icon {
+    font-size: 18px;
+}
+
+.workflow-label {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.workflow-connector {
+    width: 30px;
+    height: 2px;
+    background: var(--border-primary);
+    position: relative;
+}
+
+.workflow-connector.active {
+    background: var(--gradient-main);
+    box-shadow: 0 0 8px rgba(108, 99, 255, 0.4);
+}
+
+.workflow-connector.done {
+    background: var(--accent-success);
+}
+
+/* ==================== 统计卡片 ==================== */
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-lg);
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ==================== 步骤列表 ==================== */
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-card);
+    border-radius: var(--r-md);
+    border-left: 3px solid var(--accent-primary);
+}
+
+.step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.step-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ==================== 输入框 ==================== */
+.input-group {
+    margin-top: 20px;
+}
+
+.input-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-md);
+    color: var(--text-primary);
+    font-family: var(--font-cn);
+    font-size: 13px;
+    transition: border-color var(--dur-fast) var(--ease-std);
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ==================== 动画类 ==================== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.6s var(--ease-std) forwards;
+}
+
+.fade-in-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: fadeInLeft 0.6s var(--ease-std) forwards;
+}
+
+.fade-in-right {
+    opacity: 0;
+    transform: translateX(30px);
+    animation: fadeInRight 0.6s var(--ease-std) forwards;
+}
+
+.scale-in {
+    opacity: 0;
+    transform: scale(0.9);
+    animation: scaleIn 0.5s var(--ease-std) forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 动画延迟 */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+.delay-6 { animation-delay: 0.6s; }
+
+/* ==================== 特殊样式 ==================== */
+.highlight {
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+.success {
+    color: var(--accent-success);
+}
+
+.warning {
+    color: var(--accent-warning);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* ==================== 二维码样式 ==================== */
+.qrcode {
+    width: 150px;
+    height: 150px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-primary);
+    border-radius: var(--r-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px auto;
+}
+
+.qrcode-icon {
+    font-size: 40px;
+}
+
+.qrcode-text {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ==================== 提示框 ==================== */
+.tip {
+    background: rgba(108, 99, 255, 0.08);
+    border: 1px solid rgba(108, 99, 255, 0.2);
+    border-radius: var(--r-md);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 20px;
+}
+
+.tip::before {
+    content: "💡 ";
+}
+
+/* ==================== 列表样式 ==================== */
+.list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--bg-card);
+    border-radius: var(--r-md);
+}
+
+.list-icon {
+    color: var(--accent-success);
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.list-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ==================== 对话框样式 ==================== */
+.dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--dur-normal) var(--ease-std);
+}
+
+.dialog.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dialog-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: scale(0.9);
+    transition: transform var(--dur-normal) var(--ease-std);
+}
+
+.dialog.show .dialog-content {
+    transform: scale(1);
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.dialog-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.dialog-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--dur-fast) var(--ease-std);
+}
+
+.dialog-close:hover {
+    background: var(--accent-secondary);
+    color: white;
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 768px) {
+    .slide {
+        padding: 70px 20px 60px;
+    }
+    
+    .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .workflow {
+        flex-direction: column;
+    }
+    
+    .workflow-connector {
+        width: 2px;
+        height: 20px;
+    }
+    
+    .module-title {
+        font-size: 22px;
+    }
+    
+    .stat-value {
+        font-size: 24px;
+    }
+}
