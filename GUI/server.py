@@ -102,6 +102,9 @@ class Server:
         app.router.add_static("/css/", Path(__file__).parent / "static" / "css")
         app.router.add_static("/js/", Path(__file__).parent / "static" / "js")
         app.router.add_static("/icons/", Path(__file__).parent / "static" / "icons")
+        # 创建必要的静态文件目录（多学员目录结构下可能不存在）
+        (self.project_root / "output" / "qrcode").mkdir(parents=True, exist_ok=True)
+        (self.project_root / "output" / "images").mkdir(parents=True, exist_ok=True)
         app.router.add_static("/qrcode/", self.project_root / "output" / "qrcode")
         app.router.add_static("/images/", self.project_root / "output" / "images")
         # Middleware: no-cache for all static files (prevents PyWebView stale cache)
