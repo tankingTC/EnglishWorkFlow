@@ -45,6 +45,9 @@ class ProcessManager:
             if params.get("no_images"): cmd.append("--no-images")
             if params.get("direct_pdf"): cmd.append("--direct-pdf")
             if params.get("html_only"): cmd.append("--html-only")
+            if params.get("student"): cmd.extend(["--student", params["student"]])
+            if params.get("cover_job"): cmd.extend(["--cover-job", params["cover_job"]])
+            if params.get("cover_logo"): cmd.extend(["--cover-logo", params["cover_logo"]])
             if params.get("input_dir"): cmd.extend(["--input", params["input_dir"]])
             if params.get("output_dir"): cmd.extend(["--output", params["output_dir"]])
             try:
@@ -71,6 +74,58 @@ class ProcessManager:
             project_root = Path(__file__).parent.parent
             cmd = [sys.executable, str(project_root / "generate_images.py"), "--json-log"]
             if params.get("day"): cmd.extend(["--day", str(params["day"])])
+            if params.get("start_day") and params.get("end_day"):
+                cmd.extend(["--start", str(params["start_day"]), "--end", str(params["end_day"])])
+            try:
+                self.process = subprocess.Popen(
+                    cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    text=True, bufsize=1, cwd=str(project_root),
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+                self._running = True
+                self._last_heartbeat = time.time()
+                self.reader_thread = threading.Thread(target=self._read_output, daemon=True)
+                self.reader_thread.start()
+                return {"status": "started", "pid": self.process.pid}
+            except Exception as e:
+                self._running = False
+                return {"error": str(e)}
+
+    def start_audio_generation(self, params):
+        with self._lock:
+            if self.is_running:
+                return {"error": "task already running"}
+            project_root = Path(__file__).parent.parent
+            cmd = [sys.executable, str(project_root / "generate_audio.py"), "--json-log"]
+            if params.get("student"): cmd.extend(["--student", params["student"]])
+            if params.get("day"):
+                cmd.extend(["--day", str(params["day"])])
+            if params.get("start_day") and params.get("end_day"):
+                cmd.extend(["--start", str(params["start_day"]), "--end", str(params["end_day"])])
+            try:
+                self.process = subprocess.Popen(
+                    cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    text=True, bufsize=1, cwd=str(project_root),
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+                self._running = True
+                self._last_heartbeat = time.time()
+                self.reader_thread = threading.Thread(target=self._read_output, daemon=True)
+                self.reader_thread.start()
+                return {"status": "started", "pid": self.process.pid}
+            except Exception as e:
+                self._running = False
+                return {"error": str(e)}
+
+    def start_audio_upload(self, params):
+        with self._lock:
+            if self.is_running:
+                return {"error": "task already running"}
+            project_root = Path(__file__).parent.parent
+            cmd = [sys.executable, str(project_root / "upload_audio.py"), "--json-log"]
+            if params.get("student"): cmd.extend(["--student", params["student"]])
+            if params.get("day"):
+                cmd.extend(["--day", str(params["day"])])
             if params.get("start_day") and params.get("end_day"):
                 cmd.extend(["--start", str(params["start_day"]), "--end", str(params["end_day"])])
             try:
