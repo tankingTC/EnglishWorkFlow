@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day {{ day }} - English Class</title>
+    <!-- 基于 CDN 的 Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+    <div class="a4-page bg-white shadow-xl flex flex-col p-10 relative overflow-hidden text-gray-800">
+        <!-- 头部/Logo区域 -->
+        <header class="flex justify-between items-center border-b-2 pb-4 mb-6">
+            <div class="text-3xl font-bold tracking-tighter text-blue-800">Day {{ day }}</div>
+            <div class="text-sm font-medium uppercase text-gray-500">Personalized English</div>
+        </header>
+
+        <!-- 教学目标：防止在此卡片内换行断裂 -->
+        <section class="card mb-6 keep-together">
+            <h2 class="text-xl font-bold mb-2">1. 教学目标 (Objectives)</h2>
+            <ul class="list-disc list-inside ml-4 text-sm">
+                <!-- Jinja Placeholder -->
+                <li>目标示例 1</li>
+            </ul>
+        </section>
+        
+        <!-- 这里可以补充其余模块的占位结构 -->
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* A4 页面严格打印尺寸 */
+@page {
+    size: A4;
+    margin: 0;
+}
+
+body {
+    -webkit-print-color-adjust: exact;
+}
+
+/* 控制物理尺寸（浏览器预览态与打印态一致）*/
+.a4-page {
+    width: 210mm;
+    min-height: 297mm; /* 使用 min-height 以便前端开发调试，打印时以 @page 为准 */
+    margin: 0 auto;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+/* 核心优化：防止卡片级元素被硬生生切割掉。保证完整的卡片在一页 */
+.keep-together {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+/* 基础卡片阴影与圆角设计 (对标 PPT 的层次感) */
+.card {
+    background: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+}

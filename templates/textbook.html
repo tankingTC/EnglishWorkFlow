@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EnglishWorkFlow - Day {{ day }}</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --brand-navy: #002D62;
+            --brand-gold: #B8860B;
+            --muted-grey: #64748B;
+            --bg-slate: #F8FAFC;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 842px;
+            background: #ccc;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .a4-page {
+            width: 842px;
+            height: 1191px;
+            background: var(--bg-slate);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            box-sizing: border-box;
+        }
+        @media print {
+            body { background: none; }
+            .a4-page { margin: 0; box-shadow: none; }
+        }
+        .header {
+            background: var(--brand-navy);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid var(--brand-gold);
+        }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header .logo { font-weight: bold; color: var(--brand-gold); }
+        .content { padding: 40px; }
+        .title { color: var(--brand-navy); border-bottom: 2px solid var(--brand-gold); padding-bottom: 10px; margin-bottom: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px; border-left: 4px solid var(--brand-navy); }
+        .gold-border { border-left-color: var(--brand-gold) !important; }
+        
+        /* Specific page styles */
+        .page-1 { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: url('https://images.unsplash.com/photo-1513540253681-8e3678071e62?auto=format&fit=crop&w=842&q=80') center/cover; position: relative; }
+        .page-1::after { content: ''; position: absolute; inset: 0; background: rgba(0, 45, 98, 0.7); }
+        .page-1-content { position: relative; z-index: 1; color: white; }
+        .page-1-content h1 { font-size: 48px; color: var(--brand-gold); margin-bottom: 10px; }
+        .page-1-content h2 { font-size: 24px; }
+        
+        /* Grid for vocabulary */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .word-card { background: white; border-radius: 8px; padding: 15px; text-align: center; border: 1px solid #e2e8f0; }
+        .word-card .word { font-weight: bold; color: var(--brand-navy); font-size: 18px; display: block; }
+        .word-card .meaning { color: var(--muted-grey); font-size: 14px; }
+        
+        /* Chat bubble */
+        .chat-bubble { max-width: 80%; padding: 15px; border-radius: 15px; margin-bottom: 15px; }
+        .chat-left { background: white; border-left: 4px solid var(--brand-navy); align-self: flex-start; }
+        .chat-right { background: var(--brand-navy); color: white; align-self: flex-end; margin-left: auto; }
+        
+        .footer { position: absolute; bottom: 0; width: 100%; height: 80px; background: var(--brand-navy); color: white; display: flex; justify-content: center; align-items: center; }
+        .footer-gold { background: var(--brand-gold); }
+    </style>
+</head>
+<body>
+
+    <!-- Page 1: Cover Page -->
+    <div class="a4-page page-1">
+        <div class="page-1-content">
+            <h1>言值口语</h1>
+            <h2>Day {{ day }}</h2>
+            <p>Premium English Material</p>
+        </div>
+    </div>
+
+    <!-- Page 2: Objectives & Timeline -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Objectives & Timeline</h1>
+        </div>
+        <div class="content">
+            <h2 class="title">Teaching Objectives</h2>
+            {% for obj in objectives %}
+            <div class="card">
+                <p>{{ obj.objective }}</p>
+            </div>
+            {% endfor %}
+            <h2 class="title" style="margin-top: 40px;">Timeline & Activities</h2>
+            {% for event in timelines %}
+            <div class="card gold-border">
+                <strong>{{ event.time }}</strong> - {{ event.activity }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Page 3: Visual Vocabulary -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Visual Vocabulary</h1>
+        </div>
+        <div class="content">
+            <h2 class="title">Real-Scene Vocabulary</h2>
+            <div class="grid-3">
+                {% for vocab in vocabularies %}
+                <div class="word-card">
+                    <span class="word">{{ vocab.word }}</span>
+                    <span class="meaning">{{ vocab.meaning }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <h2 class="title" style="margin-top: 40px;">Vocabulary Extension</h2>
+            <div class="grid-3">
+                {% for vocab in extended_vocabularies %}
+                <div class="word-card">
+                    <span class="word">{{ vocab.word }}</span>
+                    <span class="meaning">{{ vocab.meaning }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Spoken Expressions -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Spoken Expressions</h1>
+        </div>
+        <div class="content">
+            <h2 class="title">Basic Statements & Interaction</h2>
+            {% for expr in expressions %}
+            <div class="card {% if expr.level == 2 %}gold-border{% endif %}">
+                <p style="font-weight: bold; color: var(--brand-navy); margin: 0 0 5px 0;">{{ expr.sentence }}</p>
+                <p style="color: var(--muted-grey); margin: 0; font-size: 14px;">{{ expr.translation }}</p>
+                <span style="display:inline-block; margin-top:10px; font-size: 12px; background:#e2e8f0; padding:2px 8px; border-radius:12px;">Level {{ expr.level }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Page 5: Reading & Listening -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Reading & Listening</h1>
+        </div>
+        <div class="content">
+            <h2 class="title">Reading Material</h2>
+            <div class="card">
+                <p>{{ reading_material }}</p>
+            </div>
+            
+            <h2 class="title" style="margin-top: 40px;">Listening Simulator</h2>
+            <div class="card gold-border">
+                <p style="white-space: pre-wrap;">{{ listening_material }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 6: Speech Framework -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Speech Framework & Roleplay</h1>
+        </div>
+        <div class="content">
+            <h2 class="title">Speech Framework</h2>
+            <div class="card" style="border: 2px dashed var(--brand-navy); background: transparent;">
+                <p style="white-space: pre-wrap;">{{ speech_framework }}</p>
+            </div>
+            
+            <h2 class="title" style="margin-top: 40px;">Roleplay Scenario</h2>
+            <div class="card gold-border">
+                <p style="white-space: pre-wrap;">{{ roleplay_scenario }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 7: Daily Self-Test -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Daily Self-Test</h1>
+        </div>
+        <div class="content">
+            <h2 class="title">Test Instructions</h2>
+            <div class="card">
+                <p style="white-space: pre-wrap;">{{ daily_test }}</p>
+            </div>
+        </div>
+        <div class="footer footer-gold">
+            <h2>Congratulations! You completed Day {{ day }}</h2>
+        </div>
+    </div>
+
+</body>
+</html>

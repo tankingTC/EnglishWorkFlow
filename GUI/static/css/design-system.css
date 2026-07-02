@@ -1,0 +1,148 @@
+/* ══════════════════════════════════════════════════════════════
+   PEMA Design System v2.0 — Electronic Sci-Fi Aesthetic
+   Theme: Dark (default) / Light toggle via data-theme
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Dark Theme (default) ── */
+:root {
+  /* 背景层 */
+  --bg-void: #0B0C10;
+  --bg-card: #1A1B2E;
+  --bg-elevated: #252640;
+  --bg-input: #0D0E14;
+  /* 文本层 */
+  --text-primary: #E0E0F0;
+  --text-secondary: #B0B0C0;
+  --text-muted: #808090;
+  --text-weak: #505060;
+  /* 边框层 */
+  --border-primary: #252640;
+  --border-hover: #6C63FF;
+  --border-active: #6C63FF;
+  --border-disabled: #3A3B50;
+  /* 强调色 */
+  --accent-primary: #6C63FF;
+  --accent-secondary: #FF6584;
+  --accent-success: #00F5D4;
+  --accent-warning: #FFD700;
+  --accent-error: #FF4444;
+  --accent-disabled: #3A3B50;
+  /* 阴影 */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.4);
+  /* 渐变 */
+  --gradient-iridescent: linear-gradient(135deg, #6C63FF 0%, #FF6584 50%, #00F5D4 100%);
+  --gradient-glow: radial-gradient(circle, rgba(108,99,255,0.3) 0%, transparent 70%);
+  --gradient-border: linear-gradient(135deg, rgba(108,99,255,0.4), rgba(255,101,132,0.1));
+  /* 字体 */
+  --font-cn: "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  /* 间距 (4px grid) */
+  --sp-xs: 4px; --sp-sm: 8px; --sp-md: 12px; --sp-lg: 16px; --sp-xl: 24px; --sp-2xl: 32px;
+  /* 圆角 */
+  --r-none: 0px; --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-full: 9999px;
+  /* 动效时长 */
+  --dur-fast: 100ms; --dur-normal: 200ms; --dur-slow: 400ms; --dur-xslow: 800ms;
+  /* 缓动 */
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decel: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accel: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ── Light Theme ── */
+:root[data-theme="light"] {
+  --bg-void: #F5F7FA;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #EEF0F4;
+  --bg-input: #F8F9FC;
+  --text-primary: #1A1B2E;
+  --text-secondary: #4A4B60;
+  --text-muted: #808090;
+  --text-weak: #A0A0B0;
+  --border-primary: #E0E2E8;
+  --border-hover: #6C63FF;
+  --border-active: #6C63FF;
+  --border-disabled: #D0D2D8;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+}
+
+/* ── Base Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg-void); color: var(--text-muted);
+  font-family: var(--font-cn); font-size: 12px;
+  transition: background-color 300ms ease-out, color 300ms ease-out;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+::selection { background: rgba(108,99,255,0.3); color: #fff; }
+a { color: var(--accent-primary); text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input { font-family: var(--font-mono); }
+
+/* ── Typography ── */
+.font-cn { font-family: var(--font-cn); }
+.font-mono { font-family: var(--font-mono); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-weak { color: var(--text-weak); }
+
+/* ── Text Effects ── */
+.text-glow {
+  text-shadow: 0 0 8px rgba(108,99,255,0.4), 0 0 16px rgba(108,99,255,0.2);
+}
+.text-glow-success {
+  text-shadow: 0 0 8px rgba(0,245,212,0.4), 0 0 16px rgba(0,245,212,0.2);
+}
+.text-glow-warning {
+  text-shadow: 0 0 8px rgba(255,215,0,0.4), 0 0 16px rgba(255,215,0,0.2);
+}
+.text-glow-error {
+  text-shadow: 0 0 8px rgba(255,68,68,0.4), 0 0 16px rgba(255,68,68,0.2);
+}
+.text-gradient {
+  background: var(--gradient-iridescent);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-shimmer {
+  background: linear-gradient(90deg, var(--text-primary) 0%, var(--accent-primary) 50%, var(--text-primary) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 200% 0; }
+  50% { background-position: -200% 0; }
+}
+.text-typing {
+  overflow: hidden; border-right: 2px solid var(--accent-primary);
+  white-space: nowrap; animation: typing 2s steps(30) 1s forwards, blink 0.75s step-end infinite;
+  width: 0;
+}
+@keyframes typing { to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+.text-fade-in {
+  animation: textFadeIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+@keyframes textFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.text-scale-in {
+  animation: textScaleIn 0.4s ease-out forwards;
+  opacity: 0; transform: scale(0.9);
+}
+@keyframes textScaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}

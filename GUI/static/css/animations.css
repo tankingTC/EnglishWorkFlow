@@ -1,0 +1,149 @@
+/* ══════════════════════════════════════════════════════════════
+   PEMA Animations v2.0 — Theme-aware
+   ══════════════════════════════════════════════════════════════ */
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(108,99,255,0.3); }
+  50% { box-shadow: 0 0 40px rgba(108,99,255,0.6); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+@keyframes node-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(108,99,255,0); }
+  50% { box-shadow: 0 0 12px rgba(108,99,255,0.4); }
+}
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float-particle {
+  0% { opacity: 0; transform: translateY(0) scale(0); }
+  20% { opacity: 1; transform: translateY(-10px) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(0.5); }
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+@keyframes success-flash {
+  0% { background: rgba(0,245,212,0.3); }
+  100% { background: transparent; }
+}
+
+/* ── Engine Button States ── */
+.engine-btn {
+  width: 120px; height: 120px; border-radius: 50%; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-card); cursor: pointer;
+  transition: all 200ms cubic-bezier(0.4,0,0.2,1);
+}
+.engine-btn::before {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  background: var(--gradient-iridescent); z-index: -1;
+}
+.engine-btn::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--bg-card); z-index: -1;
+  transition: background-color 300ms;
+}
+.engine-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(108,99,255,0.4);
+}
+.engine-btn:hover .engine-icon { filter: drop-shadow(0 0 8px rgba(108,99,255,0.6)); }
+.engine-btn:active { transform: scale(0.95); }
+.engine-btn.running {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.engine-btn.running .engine-icon { animation: spin 1s linear infinite; filter: drop-shadow(0 0 8px rgba(108,99,255,0.8)); }
+.engine-btn.done::before {
+  background: var(--accent-success);
+  box-shadow: 0 0 30px rgba(0,245,212,0.4);
+}
+.engine-btn .engine-icon {
+  width: 40px; height: 40px; color: var(--text-primary); transition: all 200ms;
+}
+.engine-btn .progress-ring-bg { position: absolute; inset: -4px; }
+
+/* ── Workflow Node ── */
+.wf-node {
+  width: 80px; height: 60px; border-radius: 8px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  background: var(--bg-card); border: 1px solid var(--border-disabled);
+  transition: all 300ms cubic-bezier(0.4,0,0.2,1);
+}
+.wf-node svg { width: 20px; height: 20px; color: var(--text-weak); }
+.wf-node .label { font-size: 9px; color: var(--text-weak); }
+.wf-node.active {
+  border-color: var(--accent-primary); background: rgba(108,99,255,0.1);
+  animation: node-pulse 1.5s infinite;
+}
+.wf-node.active svg { color: var(--accent-primary); filter: drop-shadow(0 0 4px rgba(108,99,255,0.5)); }
+.wf-node.active .label { color: var(--text-secondary); text-shadow: 0 0 4px rgba(108,99,255,0.3); }
+.wf-node.done {
+  border-color: var(--accent-success); background: rgba(0,245,212,0.05);
+}
+.wf-node.done svg { color: var(--accent-success); filter: drop-shadow(0 0 4px rgba(0,245,212,0.5)); }
+.wf-node.done .label { text-shadow: 0 0 4px rgba(0,245,212,0.3); }
+.wf-node.failed {
+  border-color: var(--accent-error); background: rgba(255,68,68,0.05);
+}
+.wf-node.failed svg { color: var(--accent-error); filter: drop-shadow(0 0 4px rgba(255,68,68,0.5)); }
+
+/* ── Workflow Connector ── */
+.wf-connector {
+  width: 30px; height: 2px; background: var(--border-primary); position: relative;
+  transition: all 300ms;
+}
+.wf-connector.active {
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 0 8px rgba(108,99,255,0.4);
+}
+.wf-connector.active::after {
+  content: ''; position: absolute; top: -2px; left: 0;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent-primary);
+  animation: dash-flow 0.5s linear infinite;
+}
+.wf-connector.done { background: var(--accent-success); }
+
+/* ── Validation Dot ── */
+.val-dot {
+  width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+  margin: 0 8px; transition: all 300ms; cursor: pointer;
+}
+.val-dot:hover { transform: scale(1.5); }
+.val-dot.ok { background: var(--accent-success); box-shadow: 0 0 6px rgba(0,245,212,0.6); }
+.val-dot.ok:hover { box-shadow: 0 0 12px rgba(0,245,212,0.8); }
+.val-dot.warn { background: var(--accent-warning); box-shadow: 0 0 6px rgba(255,215,0,0.6); }
+.val-dot.warn:hover { box-shadow: 0 0 12px rgba(255,215,0,0.8); }
+.val-dot.error { background: var(--accent-error); box-shadow: 0 0 6px rgba(255,68,68,0.6); }
+.val-dot.error:hover { box-shadow: 0 0 12px rgba(255,68,68,0.8); }
+.val-dot.missing { background: var(--accent-disabled); }
+.val-dot.missing:hover { background: var(--text-weak); }
+
+/* ── Day Range Slider ── */
+.day-slider { position: relative; height: 4px; margin: 12px 0; }
+.day-slider .track {
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  border-radius: 2px; background: var(--border-primary);
+}
+.day-slider .selected {
+  position: absolute; top: 0; height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+}
+.day-slider .thumb {
+  position: absolute; top: -6px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--accent-primary); border: 2px solid #fff; cursor: grab;
+  transform: translateX(-50%); transition: box-shadow 100ms;
+}
+.day-slider .thumb:hover { box-shadow: 0 0 12px rgba(108,99,255,0.6); }
+.day-slider .value-label {
+  position: absolute; top: -24px; padding: 2px 6px; border-radius: 4px;
+  background: var(--bg-input); font-family: var(--font-mono); font-size: 10px;
+  color: var(--text-secondary); transform: translateX(-50%);
+}

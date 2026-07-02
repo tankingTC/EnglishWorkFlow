@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day {{ day }} - 个性化口语教材</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        
+        :root {
+            --brand-navy: #002D62;
+            --brand-gold: #B8860B;
+            --muted-grey: #64748B;
+            --bg-slate: #F8FAFC;
+            --text-dark: #1E293B;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .a4-page {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+        }
+        
+        .header {
+            background: var(--brand-navy);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--brand-gold);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .header .logo {
+            font-weight: bold;
+            color: var(--brand-gold);
+            font-size: 18px;
+        }
+        
+        .content {
+            padding: 20px 25px;
+            flex: 1;
+        }
+        
+        .section-title {
+            color: var(--brand-navy);
+            border-bottom: 2px solid var(--brand-gold);
+            padding-bottom: 6px;
+            margin: 16px 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title .icon {
+            font-size: 18px;
+        }
+        
+        .card {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 10px;
+            border-left: 3px solid var(--brand-navy);
+            page-break-inside: avoid;
+        }
+        
+        .card.gold-border {
+            border-left-color: var(--brand-gold);
+        }
+        
+        .card p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .card .en {
+            font-weight: 500;
+            color: var(--brand-navy);
+        }
+        
+        .card .zh {
+            color: var(--muted-grey);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        /* 时间轴样式 */
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .timeline-time {
+            min-width: 70px;
+            font-weight: 700;
+            color: var(--brand-navy);
+            font-size: 12px;
+        }
+        
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--brand-gold);
+            border-radius: 50%;
+            margin: 3px 10px 0 0;
+            flex-shrink: 0;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+        
+        /* 词汇网格 */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .vocab-card {
+            background: var(--bg-slate);
+            padding: 8px 6px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #E2E8F0;
+        }
+        
+        .vocab-card .word {
+            font-weight: 700;
+            color: var(--brand-navy);
+            font-size: 11px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .vocab-card .meaning {
+            color: var(--muted-grey);
+            font-size: 10px;
+        }
+        
+        /* 口语表达样式 */
+        .expression-card {
+            background: white;
+            padding: 10px 12px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 8px;
+            border-left: 3px solid var(--brand-navy);
+        }
+        
+        .expression-card.level-2 {
+            border-left-color: var(--brand-gold);
+        }
+        
+        .expression-card .sentence {
+            font-weight: 600;
+            color: var(--brand-navy);
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+        
+        .expression-card .translation {
+            color: var(--muted-grey);
+            font-size: 11px;
+        }
+        
+        .expression-card .level-badge {
+            display: inline-block;
+            background: #E2E8F0;
+            color: var(--muted-grey);
+            font-size: 9px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            margin-top: 4px;
+        }
+        
+        /* 聊天气泡 */
+        .chat-bubble {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        
+        .chat-left {
+            background: white;
+            border: 1px solid #E2E8F0;
+            align-self: flex-start;
+        }
+        
+        .chat-right {
+            background: var(--brand-navy);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        /* 演讲框架 */
+        .speech-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .speech-label {
+            min-width: 80px;
+            background: var(--brand-gold);
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-align: center;
+            margin-right: 10px;
+        }
+        
+        .speech-content {
+            flex: 1;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+        
+        /* 测试题 */
+        .test-item {
+            background: var(--bg-slate);
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--brand-gold);
+        }
+        
+        .test-item .test-type {
+            font-weight: 600;
+            color: var(--brand-navy);
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+        
+        .test-item .test-content {
+            font-size: 12px;
+            color: var(--text-dark);
+        }
+        
+        /* 页脚 */
+        .footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: var(--brand-navy);
+            color: white;
+            padding: 12px 0;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .footer .gold {
+            color: var(--brand-gold);
+        }
+        
+        /* 封面页 */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--brand-navy) 0%, #001A3A 100%);
+            position: relative;
+        }
+        
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1513540253681-8e3678071e62?auto=format&fit=crop&w=800&q=80') center/cover;
+            opacity: 0.15;
+        }
+        
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cover-title {
+            font-size: 48px;
+            color: var(--brand-gold);
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .cover-day {
+            font-size: 36px;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .cover-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.8);
+            font-weight: 400;
+        }
+        
+        /* 双栏布局 */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        /* 紧凑列表 */
+        .compact-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .compact-list li {
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 4px 0;
+            border-bottom: 1px solid #F1F5F9;
+            color: var(--text-dark);
+        }
+        
+        .compact-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* 阅读材料 */
+        .reading-text {
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+        
+        /* 角色扮演 */
+        .roleplay-box {
+            background: #FFF7ED;
+            border: 1px solid #FDBA74;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .roleplay-box .scenario {
+            font-weight: 600;
+            color: #9A3412;
+            margin-bottom: 8px;
+        }
+        
+        .roleplay-box .task {
+            color: #9A3412;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page 1: 封面 -->
+    <div class="a4-page cover-page">
+        <div class="cover-content">
+            <h1 class="cover-title">言值口语</h1>
+            <h2 class="cover-day">Day {{ day }}</h2>
+            <p class="cover-subtitle">Personalized English Material</p>
+            <p class="cover-subtitle" style="margin-top: 30px; font-size: 14px;">Morning Routine and Physical Space</p>
+        </div>
+    </div>
+
+    <!-- Page 2: 教学目标与时间轴 -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Objectives & Timeline</h1>
+        </div>
+        <div class="content">
+            <h2 class="section-title"><span class="icon">🎯</span> 教学目标 Teaching Objectives</h2>
+            {% for obj in objectives %}
+            <div class="card">
+                <p>{{ obj.objective }}</p>
+            </div>
+            {% endfor %}
+            
+            <h2 class="section-title"><span class="icon">⏰</span> 时间轴 Timeline & Activities</h2>
+            <div class="card gold-border">
+                {% for event in timelines %}
+                <div class="timeline-item">
+                    <div class="timeline-time">{{ event.time }}</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">{{ event.activity }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <h2 class="section-title"><span class="icon">📝</span> 教学重点 Key Points</h2>
+            <div class="two-columns">
+                <div class="card">
+                    <p style="font-weight: 600; color: var(--brand-navy); font-size: 11px; margin-bottom: 6px;">Layer 1: 基础陈述</p>
+                    <p style="font-size: 11px;">使用 "I need to..." 和 "There is/are..." 进行单向描述</p>
+                </div>
+                <div class="card gold-border">
+                    <p style="font-weight: 600; color: var(--brand-gold); font-size: 11px; margin-bottom: 6px;">Layer 2: 日常互动</p>
+                    <p style="font-size: 11px;">使用 "What do you want for..." 和 "Have you seen my..." 进行对话</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            Day {{ day }} - <span class="gold">个性化口语教材</span>
+        </div>
+    </div>
+
+    <!-- Page 3: 核心词汇 -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Visual Vocabulary</h1>
+        </div>
+        <div class="content">
+            <h2 class="section-title"><span class="icon">📚</span> 场景单词 Real-Scene Vocabulary</h2>
+            <div class="vocab-grid">
+                {% for vocab in vocabularies %}
+                <div class="vocab-card">
+                    <span class="word">{{ vocab.word }}</span>
+                    <span class="meaning">{{ vocab.meaning }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <h2 class="section-title"><span class="icon">📖</span> 延展词汇 Vocabulary Extension</h2>
+            <div class="vocab-grid">
+                {% for vocab in extended_vocabularies %}
+                <div class="vocab-card">
+                    <span class="word">{{ vocab.word }}</span>
+                    <span class="meaning">{{ vocab.meaning }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <h2 class="section-title"><span class="icon">💡</span> 词汇用法提示 Usage Tips</h2>
+            <div class="two-columns">
+                <div class="card">
+                    <p style="font-weight: 600; color: var(--brand-navy); font-size: 11px; margin-bottom: 4px;">方位表达</p>
+                    <p style="font-size: 11px;">on the left/right side of...<br>in front of...<br>next to...</p>
+                </div>
+                <div class="card gold-border">
+                    <p style="font-weight: 600; color: var(--brand-gold); font-size: 11px; margin-bottom: 4px;">动作表达</p>
+                    <p style="font-size: 11px;">turn off the alarm<br>make the bed<br>wash my face</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            Day {{ day }} - <span class="gold">个性化口语教材</span>
+        </div>
+    </div>
+
+    <!-- Page 4: 口语表达 Layer 1 -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Spoken Expressions - Layer 1</h1>
+        </div>
+        <div class="content">
+            <h2 class="section-title"><span class="icon">🗣️</span> 基础陈述 Basic Statements</h2>
+            <p style="font-size: 12px; color: var(--muted-grey); margin-bottom: 12px;">使用以下句型进行单向描述和表达需求</p>
+            
+            <div class="card">
+                <p style="font-weight: 600; color: var(--brand-navy); font-size: 12px; margin-bottom: 8px;">句型 1: I need to + [Action]</p>
+                <p style="font-size: 11px; color: var(--muted-grey);">表达"我需要做某事"</p>
+            </div>
+            
+            {% for expr in expressions %}
+            {% if expr.level == 1 %}
+            <div class="expression-card">
+                <div class="sentence">{{ expr.sentence }}</div>
+                <div class="translation">{{ expr.translation }}</div>
+                <div class="level-badge">Level 1</div>
+            </div>
+            {% endif %}
+            {% endfor %}
+            
+            <div class="card gold-border" style="margin-top: 12px;">
+                <p style="font-weight: 600; color: var(--brand-gold); font-size: 12px; margin-bottom: 8px;">句型 2: There is / are + [Noun]</p>
+                <p style="font-size: 11px; color: var(--muted-grey);">表达"某处有某物"</p>
+            </div>
+            
+            <h2 class="section-title"><span class="icon">🎯</span> 练习要点 Practice Points</h2>
+            <div class="two-columns">
+                <div class="card">
+                    <p style="font-weight: 600; color: var(--brand-navy); font-size: 11px; margin-bottom: 4px;">注意</p>
+                    <p style="font-size: 11px;">• 需要时用 need to<br>• 存在时用 there is/are<br>• 方位词放句末</p>
+                </div>
+                <div class="card gold-border">
+                    <p style="font-weight: 600; color: var(--brand-gold); font-size: 11px; margin-bottom: 4px;">示例</p>
+                    <p style="font-size: 11px;">• I need to find my slippers.<br>• There is a computer desk on my left.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            Day {{ day }} - <span class="gold">个性化口语教材</span>
+        </div>
+    </div>
+
+    <!-- Page 5: 口语表达 Layer 2 -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Spoken Expressions - Layer 2</h1>
+        </div>
+        <div class="content">
+            <h2 class="section-title"><span class="icon">💬</span> 日常互动 Daily Interaction</h2>
+            <p style="font-size: 12px; color: var(--muted-grey); margin-bottom: 12px;">使用以下句型进行日常对话和交流</p>
+            
+            <div class="card">
+                <p style="font-weight: 600; color: var(--brand-navy); font-size: 12px; margin-bottom: 8px;">句型 1: What do you want for + [Meals]?</p>
+                <p style="font-size: 11px; color: var(--muted-grey);">询问"你想吃什么..."</p>
+            </div>
+            
+            {% for expr in expressions %}
+            {% if expr.level == 2 %}
+            <div class="expression-card level-2">
+                <div class="sentence">{{ expr.sentence }}</div>
+                <div class="translation">{{ expr.translation }}</div>
+                <div class="level-badge">Level 2</div>
+            </div>
+            {% endif %}
+            {% endfor %}
+            
+            <div class="card gold-border" style="margin-top: 12px;">
+                <p style="font-weight: 600; color: var(--brand-gold); font-size: 12px; margin-bottom: 8px;">句型 2: Have you seen my + [Item]?</p>
+                <p style="font-size: 11px; color: var(--muted-grey);">询问"你看到我的...了吗？"</p>
+            </div>
+            
+            <h2 class="section-title"><span class="icon">🎭</span> 回答模式 Response Patterns</h2>
+            <div class="two-columns">
+                <div class="card">
+                    <p style="font-weight: 600; color: var(--brand-navy); font-size: 11px; margin-bottom: 4px;">肯定回答 Agree</p>
+                    <p style="font-size: 11px;">Yes, it's on the left side of the sink.</p>
+                </div>
+                <div class="card gold-border">
+                    <p style="font-weight: 600; color: var(--brand-gold); font-size: 11px; margin-bottom: 4px;">委婉拒绝 Reject</p>
+                    <p style="font-size: 11px;">Sorry, I haven't been to the bathroom yet.</p>
+                </div>
+            </div>
+            <div class="two-columns" style="margin-top: 8px;">
+                <div class="card">
+                    <p style="font-weight: 600; color: var(--brand-navy); font-size: 11px; margin-bottom: 4px;">讨论建议 Discuss</p>
+                    <p style="font-size: 11px;">Is there any fruit left in the fridge?</p>
+                </div>
+                <div class="card gold-border">
+                    <p style="font-weight: 600; color: var(--brand-gold); font-size: 11px; margin-bottom: 4px;">推进话题 Advance</p>
+                    <p style="font-size: 11px;">Let's go out and get some beef noodles right now!</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            Day {{ day }} - <span class="gold">个性化口语教材</span>
+        </div>
+    </div>
+
+    <!-- Page 6: 阅读与听力 -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Reading & Listening</h1>
+        </div>
+        <div class="content">
+            <h2 class="section-title"><span class="icon">📖</span> 阅读材料 Reading Material</h2>
+            <div class="card">
+                <div class="reading-text">{{ reading_material }}</div>
+            </div>
+            
+            <h2 class="section-title"><span class="icon">🎧</span> 听力材料 Listening Material</h2>
+            <div class="card gold-border" style="padding: 0; overflow: hidden;">
+                <div style="background: var(--brand-navy); color: white; padding: 8px 12px; font-size: 11px; font-weight: 600;">
+                    对话场景 Dialogue
+                </div>
+                <div style="padding: 12px;">
+                    {% set dialog_lines = listening_material.split('\n') %}
+                    {% for line in dialog_lines %}
+                    {% if line.strip() %}
+                    <div class="chat-bubble {% if loop.index % 2 == 0 %}chat-right{% else %}chat-left{% endif %}">
+                        {{ line }}
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            Day {{ day }} - <span class="gold">个性化口语教材</span>
+        </div>
+    </div>
+
+    <!-- Page 7: 角色扮演与演讲 -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Roleplay & Speech</h1>
+        </div>
+        <div class="content">
+            <h2 class="section-title"><span class="icon">🎭</span> 角色扮演 Roleplay Scenario</h2>
+            <div class="roleplay-box">
+                <div class="scenario">{{ roleplay_scenario }}</div>
+            </div>
+            
+            <h2 class="section-title"><span class="icon">🎤</span> 演讲框架 Speech Framework</h2>
+            <div class="card">
+                {% set speech_parts = speech_framework.split('\n') %}
+                {% for part in speech_parts %}
+                {% if part.strip() %}
+                {% if 'Hook' in part %}
+                <div class="speech-item">
+                    <div class="speech-label">Hook</div>
+                    <div class="speech-content">{{ part.split(':')[1].strip() if ':' in part else part }}</div>
+                </div>
+                {% elif 'Action 1' in part %}
+                <div class="speech-item">
+                    <div class="speech-label">Action 1</div>
+                    <div class="speech-content">{{ part.split(':')[1].strip() if ':' in part else part }}</div>
+                </div>
+                {% elif 'Action 2' in part %}
+                <div class="speech-item">
+                    <div class="speech-label">Action 2</div>
+                    <div class="speech-content">{{ part.split(':')[1].strip() if ':' in part else part }}</div>
+                </div>
+                {% elif 'Interaction' in part %}
+                <div class="speech-item">
+                    <div class="speech-label">互动</div>
+                    <div class="speech-content">{{ part.split(':')[1].strip() if ':' in part else part }}</div>
+                </div>
+                {% elif 'Closing' in part %}
+                <div class="speech-item">
+                    <div class="speech-label">结语</div>
+                    <div class="speech-content">{{ part.split(':')[1].strip() if ':' in part else part }}</div>
+                </div>
+                {% endif %}
+                {% endif %}
+                {% endfor %}
+            </div>
+            
+            <h2 class="section-title"><span class="icon">💡</span> 演讲技巧 Tips</h2>
+            <div class="two-columns">
+                <div class="card">
+                    <p style="font-weight: 600; color: var(--brand-navy); font-size: 11px; margin-bottom: 4px;">开场 Hook</p>
+                    <p style="font-size: 11px;">用问候和场景介绍吸引听众</p>
+                </div>
+                <div class="card gold-border">
+                    <p style="font-weight: 600; color: var(--brand-gold); font-size: 11px; margin-bottom: 4px;">结语 Closing</p>
+                    <p style="font-size: 11px;">用"This is how..."总结并致谢</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            Day {{ day }} - <span class="gold">个性化口语教材</span>
+        </div>
+    </div>
+
+    <!-- Page 8: 每日自测 -->
+    <div class="a4-page">
+        <div class="header">
+            <div class="logo">言值口语</div>
+            <h1>Daily Self-Test</h1>
+        </div>
+        <div class="content">
+            <h2 class="section-title"><span class="icon">✅</span> 每日自测 Test Yourself</h2>
+            
+            <div class="test-item">
+                <div class="test-type">1. 中翻英 Translate into English</div>
+                <div class="test-content">{{ daily_test.split('Fill in')[0].replace('Translate into English (中翻英):', '').strip() }}</div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-type">2. 场景填空 Fill in the blanks</div>
+                <div class="test-content">
+                    {% if 'Fill in' in daily_test %}
+                    {{ daily_test.split('Fill in')[1].split('Match')[0].replace(' (场景填空):', '').strip() }}
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-type">3. 匹配答句 Match the response</div>
+                <div class="test-content">
+                    {% if 'Match' in daily_test %}
+                    {{ daily_test.split('Match')[1].replace(' (匹配答句):', '').strip() }}
+                    {% endif %}
+                </div>
+            </div>
+            
+            <h2 class="section-title"><span class="icon">📋</span> 评分标准 Scoring</h2>
+            <div class="two-columns">
+                <div class="card">
+                    <p style="font-weight: 600; color: var(--brand-navy); font-size: 11px; margin-bottom: 4px;">词汇 Vocabulary</p>
+                    <p style="font-size: 11px;">正确使用本课核心词汇</p>
+                </div>
+                <div class="card gold-border">
+                    <p style="font-weight: 600; color: var(--brand-gold); font-size: 11px; margin-bottom: 4px;">句型 Structure</p>
+                    <p style="font-size: 11px;">正确运用本课句型结构</p>
+                </div>
+            </div>
+            <div class="two-columns" style="margin-top: 8px;">
+                <div class="card">
+                    <p style="font-weight: 600; color: var(--brand-navy); font-size: 11px; margin-bottom: 4px;">流利度 Fluency</p>
+                    <p style="font-size: 11px;">表达自然流畅无停顿</p>
+                </div>
+                <div class="card gold-border">
+                    <p style="font-weight: 600; color: var(--brand-gold); font-size: 11px; margin-bottom: 4px;">准确度 Accuracy</p>
+                    <p style="font-size: 11px;">语法正确无错误</p>
+                </div>
+            </div>
+            
+            <h2 class="section-title"><span class="icon">🎯</span> 学习目标 Learning Goals</h2>
+            <div class="card">
+                <p style="font-size: 12px;">完成Day {{ day }}的学习后，你将能够：</p>
+                <ul class="compact-list" style="margin-top: 8px;">
+                    <li>✓ 用英语描述早晨起床后的日常活动</li>
+                    <li>✓ 使用方位词描述家中物品的位置</li>
+                    <li>✓ 用"我需要..."句型表达需求</li>
+                    <li>✓ 询问家人早餐想吃什么</li>
+                    <li>✓ 找不到东西时询问家人</li>
+                    <li>✓ 做一个关于早晨流程的简短演讲</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer">
+            <span class="gold">Congratulations!</span> You completed Day {{ day }}!
+        </div>
+    </div>
+
+</body>
+</html>

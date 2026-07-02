@@ -1,0 +1,36 @@
+审查报告
+1. 异常处理 ❌ 多处缺失
+位置	风险
+L43 json.load(f)	缓存 JSON 损坏 → JSONDecodeError 崩溃整个 Step 1
+L48 vocab["word"]	字典缺 word 键 → KeyError 崩溃
+L53 prepare_template_data	BatchGenerator.__new__ 只设了 cache_dir/output_dir，prepare_template_data 内部调 self._parse_speech_framework 等，但 self 没经过 __init__，缺 parser/jinja_env 属性
+L57 env.get_template()	模板文件缺失 → TemplateNotFound
+L60 html_path.write_text()	磁盘满/权限不足 → IOError
+L157 pdf_path.stat().st_size	PDF 渲染失败时文件不存在 → FileNotFoundError
+L175-189 Image.open() / img.save()	图片损坏/PIL 异常 → 无捕获
+L198 merger.write()	磁盘满/文件锁定 → 无捕获，且 merger 不会关闭
+L213 final_path.stat().st_size	Step 4 失败 → FileNotFoundError
+2. 资源管理 ❌ 多处泄漏
+资源	问题
+_cover.pdf / _toc.pdf	生成后从不清理
+PIL Image 对象	Image.open() 后未 close()，且未用 with
+io.BytesIO buffer	create_page_number_overlay 的 buf 未关闭
+Playwright browser	browser.close() 不在 finally 中，异常时泄漏
+PdfMerger	merger.close() 不在 finally 中
+3. 并发安全性 ⚠️ 伪异步
+render_all() 声明为 async，但内部没有任何 await 并发操作——全是串行 for 循环。async_playwright 的 async 是必须的（库要求），但整体并没有利用异步并发。asyncio.run() 只是增加了不必要的复杂度。
+
+4. 输入校验 ❌ 几乎没有
+STUDENT = "akang" 硬编码，不验证该学员是否存在
+不验证 cache_dir/html_dir/pdf_dir 是否可写
+不验证 day_N_parsed.json 的结构完整性（是否有 vocabularies 字段）
+vocab["word"] 直接取值无 KeyError 保护
+5. 容错与恢复 ❌ 无重试/无降级
+Playwright 渲染单天 PDF 失败 → 只打印 [FAIL]，但不记录到失败列表，最终报告不知道哪些天缺失
+没有重试机制（Playwright 偶尔因网络/资源超时）
+Step 3 merge 失败 → 所有已渲染的 PDF 白费
+Step 4 page number 失败 → 合并好的 PDF 丢失（temp_merged 在 Step 4 之后才删）
+6. 日志与可观测性 ⚠️ 不足
+全程用 print() 而非 logging，无时间戳
+无最终失败汇总
+无每步耗时统计
